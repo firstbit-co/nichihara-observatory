@@ -27,11 +27,12 @@
   color: #1a1200;
 }
 .button-quiet {
-  background: transparent;
+  background: color-mix(in srgb, var(--color-bg) 56%, transparent);
   color: var(--color-text);
   border: 1px solid color-mix(in srgb, var(--color-text) 45%, transparent);
 }
 .button-quiet:hover {
+  background: var(--color-bg-raised);
   color: var(--color-accent-strong);
   border-color: var(--color-accent-strong);
 }
@@ -41,7 +42,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: min(78vh, 720px);
+  min-height: clamp(28rem, 65svh, 42rem);
   display: grid;
   align-items: end;
   border-bottom: 1px solid var(--color-border);
@@ -94,7 +95,7 @@
   margin-top: var(--space-6);
 }
 
-/* 来館の要点(4項目) */
+/* 来館の要点(3項目) */
 .facts {
   width: 100%;
   max-width: var(--content-width);
@@ -118,7 +119,7 @@
 .facts li + li {
   border-left: 1px solid var(--color-border);
 }
-.facts p {
+.facts li p {
   margin: 0;
 }
 .facts-label {
@@ -240,19 +241,20 @@
 /* 狭い画面では写真を上部にまとめ、文字はその下に置く(ドームと見出しが重ならないように) */
 @media (max-width: 600px) {
   .stage {
+    --photo-height: clamp(13rem, 64vw, 21rem);
     min-height: 0;
     align-items: start;
   }
   .stage-bg {
-    height: 340px;
+    height: var(--photo-height);
     bottom: auto;
     object-position: 76% 100%;
   }
   .stage::after {
-    background: linear-gradient(to bottom, transparent 0, transparent 250px, var(--color-bg) 340px);
+    background: linear-gradient(to bottom, transparent 0, transparent calc(var(--photo-height) - var(--space-6) * 4), var(--color-bg) var(--photo-height));
   }
   .stage-copy {
-    padding-top: 310px;
+    padding-top: calc(var(--photo-height) - var(--space-8));
     padding-bottom: var(--space-12);
   }
 }
@@ -340,8 +342,60 @@
   height: auto;
   border-radius: var(--radius);
 }
-@media (min-width: 768px) {
+@media (min-width: 960px) {
   .intro-body {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--space-12);
+    align-items: center;
   }
+}
+
+/* 見出しと本文の起点をそろえ、画面幅に合わせて余白を調整 */
+:root { --gutter: clamp(var(--space-4), 4vw, var(--space-8)); }
+main :is(h1, h2, h3, .stage-lead, .intro-catch) { text-wrap: balance; }
+.section { padding-block-start: clamp(var(--space-8), 6vw, var(--space-16)); }
+.section .wrap > h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.section .wrap > h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--color-border), transparent);
+}
+.stage-copy > p:not(.stage-lead) { text-wrap: pretty; }
+.facts-label, .sky-label { color: var(--color-accent); font-weight: 600; }
+.facts-value, .sky-value { font-variant-numeric: tabular-nums; }
+#calendar .calendar-frame ~ p + p {
+  margin-block: var(--space-1);
+  font-size: .9rem;
+  color: var(--color-text-muted);
+}
+@media (max-width: 860px) {
+  .facts li, .sky-cards li { padding: var(--space-4); }
+  .sky-cards { gap: var(--space-2); }
+  .facts li {
+    display: grid;
+    grid-template-columns: 4.5em minmax(0, 1fr);
+    column-gap: var(--space-2);
+  }
+  .facts-label { padding-top: var(--space-2); }
+  .facts-note { grid-column: 2; }
+  .intro-photo { order: -1; }
+}
+@media (max-width: 600px) {
+  .stage .actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr));
+    gap: var(--space-2);
+  }
+  .stage .button {
+    padding-inline: var(--space-1);
+    justify-content: center;
+    font-size: .94rem;
+  }
+  .map-frame iframe { height: 18rem; }
 }
