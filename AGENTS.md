@@ -1,11 +1,12 @@
 # AGENTS.md — 日原天文台 公式サイト
 
-AI エージェント(Cursor / Claude Code など)向けのプロジェクト規約。
+AI エージェント(Claude Code / Codex / Cursor など)向けのプロジェクト規約。
+人が作業を引き継ぐときは、先に `docs/10-handoff.md` を読む。
 
 ## プロジェクト概要
 
 島根県津和野町の日原天文台(1985年開設。日本公開天文台協会が「60cmを超える大型望遠鏡を持つ公開天文台の幕開け」と位置づける天文台。「日本初」ではない)の公式サイトのリニューアル。
-Astro 7 の静的サイト。背景と方針は `docs/` を参照(まず `docs/05-cursor-handoff.md`)。
+Astro 7 の静的サイト。背景と方針は `docs/` を参照(まず `docs/10-handoff.md`。`docs/05-cursor-handoff.md` は制作開始時の資料で、一部は古い)。
 
 ## コマンド
 
@@ -28,7 +29,7 @@ Astro 7 の静的サイト。背景と方針は `docs/` を参照(まず `docs/0
 
 ## コーディング規約
 
-- 日本語のみ(英語ページは置かない)。
+- 日本語が正本。英語(`/en/`)・フランス語(`/fr/`)は1ページずつの来館案内で、文言は `src/data/i18n.ts` にある。来館に関わる日本語の記載を変えたら、2言語も同じ内容に直す。
 - 色・余白・フォントは `src/styles/global.css` の CSS 変数を使う(直書きしない)。赤色ナイトモード(`[data-theme="red"]`)でも読めることを確認する。
 - JavaScript は必要最小限。ページ内の `<script>` は Astro がバンドルする。外部 CDN は使わない。
 - アクセシビリティ: 見出し階層を守る、画像に alt、タップ領域 44px 以上、キーボード操作可能、コントラスト AA。
@@ -38,8 +39,29 @@ Astro 7 の静的サイト。背景と方針は `docs/` を参照(まず `docs/0
 
 ## コンテンツの追加
 
-- イベント: `src/content/events/YYYY-MM-slug.md`(スキーマは `src/content.config.ts`)
-- お知らせ: `src/content/news/YYYY-MM-slug.md`(`/news/` に並ぶ。`important: true` の最新1件は全ページの上に帯で出る)
 - お知らせ・イベントは **Google スプレッドシートだけ**で更新する(手書きの .md は置かない)。担当者は Google スプレッドシートに書く(`scripts/fetch-sheet.mjs` が `sheet-*.md` を作る。git には入れない。`docs/09-sheet.md`)。シートの列を変えたら fetch-sheet.mjs とひな形も直す
 - 予定: 施設の Google カレンダー(トップに埋め込み。URL は `facility.ts` の `CALENDAR_URL`)
 - 臨時の休館・開館: `src/data/calendar-overrides.json`(`TonightPanel` を使うときだけ)
+
+## 作業の進め方
+
+- main に直接 push しない。ブランチを作り、PR で確認してからマージする。**main にマージすると、そのまま公開サイトに反映される。**
+- PR には、変えたページ、変えた理由、事実の出典(または施設に確認した日と相手の役割)を書く。
+- このリポジトリは公開されている。個人の連絡先、内部資料、鍵やパスワードを入れない。
+
+## Code Review Rules
+
+### 事実と出典
+- 料金・時間・住所・仕様・沿革の追加や変更に、出典も施設への確認の記録もないものを指摘する。
+- `verified: false` を、根拠を示さずに `true` へ変えているものを指摘する。
+- 「日本初」「すばるの試作機」「世界に2台」と断定しているものを指摘する。よくある質問で否定している文は問題ない。
+
+### 記載の食い違い
+- 料金や時間を `src/data/facility.ts` 以外に直書きしているものを指摘する。
+- トップの文言を変えて `docs/copy/home-main.html` を直していないものを指摘する。
+- 来館に関わる記載を変えて `src/data/i18n.ts` を確認していないものを指摘する。
+
+### 公開の安全
+- `src/content/news` と `src/content/events` に手書きの .md を足しているものを指摘する。
+- `PUBLIC_ALLOW_INDEX` の既定値を true にする変更を指摘する。
+- 個人情報、内部資料、鍵やパスワードが入っているものを指摘する。

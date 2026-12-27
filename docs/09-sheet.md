@@ -2,7 +2,8 @@
 
 お知らせとイベントは、**Google スプレッドシートだけ**で更新します(サイトに出るお知らせ・イベントはすべてシートの行)。GitHub のアカウントは要りません。
 
-- 反映まで:**最大30分ほど**(30分ごとにサイトがシートを読み直す)
+- 反映まで:**数時間かかることがある**(設定は30分ごとだが、GitHub の都合で間隔があく。2026年12月の実績は中央値で約6時間、最長で約21時間)
+- 急ぐとき:GitHub の管理者に、Actions →「Deploy」→「Run workflow」の実行を頼む
 - 取り込みの結果:`https://firstbit-co.github.io/nichihara-observatory/admin/status.html`
   (載らなかった行と、その理由が出る)
 
@@ -31,7 +32,7 @@
 ## しくみ(管理者向け)
 
 - シートは「リンクを知っている全員:閲覧者」で共有する(載せる内容は公開情報だけ)
-- `.github/workflows/deploy.yml` が30分ごとに `scripts/fetch-sheet.mjs` を動かし、シートの行を `src/content/{news,events}/sheet-*.md` に書き出してから公開する(書き出したファイルは git に入れない)
+- `.github/workflows/deploy.yml` が定期的に(設定は30分ごと。実際の間隔は上のとおり) `scripts/fetch-sheet.mjs` を動かし、シートの行を `src/content/{news,events}/sheet-*.md` に書き出してから公開する(書き出したファイルは git に入れない)
 - シートの ID はリポジトリの Variables `SHEET_ID`(なければ deploy.yml の既定値)
 - シートが読めないときは公開を止め、今のサイトを残す。GitHub の Actions に赤い×が付くので、共有設定とシート名・見出しを確認する
 - 担当者向けの1枚マニュアル:`docs/manual/staff-manual.pdf`(元は同じフォルダの HTML。Chrome で開いて PDF に印刷すれば作り直せる)
