@@ -37,12 +37,15 @@
 
 | ファイル | 内容 | 状態 |
 | --- | --- | --- |
-| `public/images/dome-night.jpg` | 夕暮れの空(月とほうき星)とドームの写真 | 写真(新田さん提供、2026-10-21差し替え)。1536×1024 |
-| `public/images/archive-hall.jpg` | 天文資料館の展示室の写真(施設の案内) | 写真(新田さん提供、2026-10-21差し替え)。1536×1024 |
-| `public/images/dome-exterior.jpg` `telescope-75cm.jpg` `dome-star-trails.jpg` | 天文台の外観・75cm望遠鏡・星の軌跡(天文台について) | 写真(新田さん提供)。外観・望遠鏡は1536×1024 |
+| `public/images/dome-night.jpg` | 夕暮れの空(月とほうき星)とドームの写真 | 星空・木・背景は AI 加工版、建物は実写との中間(1536×1024) |
+| `public/images/archive-hall.jpg` | 天文資料館の展示室の写真(施設の案内) | AI 加工版(1536×1024)。展示パネルの文字は実物と違う |
+| `public/images/dome-exterior.jpg` `telescope-75cm.jpg` `dome-star-trails.jpg` | 天文台の外観・75cm望遠鏡・星の軌跡(天文台について) | 実写と AI 加工版の中間。外観・望遠鏡は1536×1024、星の軌跡は1536×845(空は実写) |
 | `public/images/nichiharan-scope.jpg` | にちはらん(望遠鏡) | `docs/mascot/nichiharan/telescope.svg` から作成 |
 | `public/images/nichiharan-wave.jpg` | にちはらん(ごあいさつ) | `docs/mascot/nichiharan/wave.svg` から作成 |
 | `public/images/nichiharan/*.svg` | `/nichiharan/` のポーズ一覧 | `docs/mascot/nichiharan/` のコピー |
+
+**写真は実写と AI 加工版の中間にする(新田さん指定、2026-12-27)。** 壁の黒ずみは消し、外観の空は青空にしている。看板は AI 加工版だが、実物と違っていた文字(標高 255m、壁の「展望」「座」)は実物どおりに直した。
+加工前の実写は git の履歴にある(コミット `2f2a180`・`59a4da8`)。歴史や文化財の資料には、加工した写真ではなく実写を使う。
 
 ## 例外:臨時休館のお知らせ
 
