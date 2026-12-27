@@ -3,7 +3,7 @@
 島根県津和野町・**日原天文台**(1985年開設、大型望遠鏡を持つ公開天文台の幕開けを担った天文台)のホームページを作り直すためのスターターキット。
 現行サイトの分析、要件定義、ロードマップ、そのまま動く Astro のコードをまとめてあり、Cursor に引き継いで開発を続けられるようにしてある。
 
-> **Cursor で開いたら最初に [`docs/05-cursor-handoff.md`](docs/05-cursor-handoff.md) を読んでください。**
+> **引き継いだら最初に [`docs/10-handoff.md`](docs/10-handoff.md) を読んでください。**
 
 ## クイックスタート
 
@@ -34,6 +34,7 @@ npm run dev    # http://localhost:4321
 | [`docs/05-cursor-handoff.md`](docs/05-cursor-handoff.md) | Cursor への引き継ぎ手順・指示文の例 |
 | [`docs/06-mascot.md`](docs/06-mascot.md) | ゆるキャラ案(最新案「にちはらん」ほか。ラフ画は `docs/mascot/`) |
 | [`docs/07-copy-rules.md`](docs/07-copy-rules.md) | 表記ルールとトップの確定稿(`npm run check:copy` で検査) |
+| [`docs/10-handoff.md`](docs/10-handoff.md) | チームと AI への引き継ぎ(どこを直すか、公開までの手順) |
 | [`AGENTS.md`](AGENTS.md) | AI エージェント向けのプロジェクト規約 |
 
 ## 実装済みの機能
@@ -72,15 +73,14 @@ npm run dev    # http://localhost:4321
 | --- | --- |
 | 予定を知らせる | 施設の Google カレンダーを更新(トップに埋め込み) |
 | 臨時休館・祝日開館を登録 | `src/data/calendar-overrides.json` |
-| イベントを追加 | `src/content/events/` に Markdown を追加 |
-| お知らせを追加 | `src/content/news/` に Markdown を追加 |
+| イベント・お知らせを追加 | Google スプレッドシート(下の項目) |
 | 料金・時間を変更 | `src/data/facility.ts` |
 
 ※Phase 2 で CMS(管理画面)を入れ、ファイルを直接触らなくてよくする予定(`docs/03-roadmap.md`)。
 
 ## お知らせ・イベントの更新
 
-担当者は **Google スプレッドシート** にお知らせ・イベントを書くだけで更新できる(30分ごとに反映)。使い方は [`docs/09-sheet.md`](docs/09-sheet.md)。
+担当者は **Google スプレッドシート** にお知らせ・イベントを書くだけで更新できる(反映には数時間かかることがある)。使い方は [`docs/09-sheet.md`](docs/09-sheet.md)。
 
 ## 公開前チェックリスト
 
