@@ -4,7 +4,7 @@
 
 - 反映まで:**数時間かかることがある**(設定は30分ごとだが、GitHub の都合で間隔があく。2026年12月の実績は中央値で約6時間、最長で約21時間)
 - 急ぐとき:GitHub の管理者に、Actions →「Deploy」→「Run workflow」の実行を頼む
-- 取り込みの結果:`https://firstbit-co.github.io/nichihara-observatory/admin/status.html`
+- 取り込みの結果:`https://nichihara-obs.firstbit-inc.com/admin/status.html`
   (載らなかった行と、その理由が出る)
 
 ## 書き方

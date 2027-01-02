@@ -2,7 +2,9 @@
 
 日原天文台のホームページの記載を、チームの誰でも直せるようにするための手順。
 
-- 公開サイト: https://firstbit-co.github.io/nichihara-observatory/
+- サイト: https://nichihara-obs.firstbit-inc.com/
+  - **正式公開の前。** URL を知っている人は見られるが、検索には載せない設定(`PUBLIC_ALLOW_INDEX=false`)にしている。新田さんの指示があるまで変えない。
+  - ドメインは GitHub の Settings → Pages で設定している。`firstbit-inc.com` 本体は公式サイト(`firstbit-corporate`)が使う。
 - 規約: [`AGENTS.md`](../AGENTS.md)(Claude と Codex も同じものを読む)
 - 文言のきまり: [`07-copy-rules.md`](07-copy-rules.md)
 
